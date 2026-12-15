@@ -1,4 +1,4 @@
-# Spotify Premium Subscriber Engagement and Retention Analysis 💚🪩🕺
+# Spotify Premium Subscriber Engagement and Retention Analysis 🕺🪩💚
 ## Introduction
 Introduction goes here.
 
