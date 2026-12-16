@@ -48,7 +48,55 @@ The distributions of each explanatory variable across the newly defined segments
 Given that there were both categorical and numerical variables of interest, clustering methods such as K-means were not suitable. Instead, agglomerative clustering with Gower distance was used to accommodate the properties of both categorical and numerical variables on the final clustering assignment. Agglomerative clustering is especially useful for customer segmentation exercises since there is no need to specify the number of clusters in advance while Gower distance produces an intuitive similarity measure for evaluating differences within both categorical and numerical variables.
 
 ## Results
-Results go here.
+* The final model was selected based on the average silhouette score. The 9-cluster model produced the highest average silhouette score at 0.1169.
+<p align="center">
+  <img src="images/agglomerative_clustering_model_comparison.png" width="600">
+  <br>
+  <em>Figure 4: Comparing models based on average silhouette score</em>
+</p>
+
+* The distribution of the 9-cluster model is as follows:
+<p align="center">
+  <img src="images/distribution_of_clusters.png" width="600">
+  <br>
+  <em>Figure 5: Distribution of observations across the nine clusters</em>
+</p>
+
+* The following table summarizes the key characteristics of each of the 9 clusters:
+
+| Cluster | Subscription Types | Most-Liked Features | Primary Devices | Music Suggestion Rating | Average Listening Hours per Week | Playlists Created | Average Skips per Day | Notes |
+|:-------:|------------|------------|------------|------------|------------|------------|------------|---------|
+| **0** |Mostly Premium Individual |Variety |Variety |N/A |N/A |N/A |N/A |Largest cluster, most variety |
+| **1** |Either Premium Duo, Family, or Student |Variety |Car System Only |Higher Range |N/A |N/A |N/A |Discounted subscriptions, driver |
+| **2** |Mostly Premium Family and Individual |No Playlists |Mobile Only |N/A |N/A |N/A |N/A |New or casual subscriber (?) |
+| **3** |Non-Student |No Playlists, No Discover Weekly |Desktop Only |Higher Range |N/A |N/A |N/A |Desktop, office day job |
+| **4** |Premium Family Only |No Lyrics |Smart Speaker and Tablet Only |N/A |N/A |N/A |N/A |Family-oriented, home-based |
+| **5** |Student Only |Variety |Variety | Higher Range |N/A |N/A |N/A |Student |
+| **6** |Mostly Premium Individual |Lyrics Only |Smart Speaker and Tablet Only |Higher Range |N/A |N/A |N/A |Lyrics enthusiast, home-based |
+| **7** |Premium Duo Only |No Lyrics |Variety |N/A |N/A |N/A |N/A | New subscriber (?) |
+| **8** |Mostly Premium Individual |Playlists Only |No Car System |N/A |N/A |N/A |N/A |Playlist curator |
+
+* The Kruskal-Wallis tests found insufficient statistical evidence to conclude that the nine clusters differed significantly in their distributions across music suggestion ratings, average daily skips, average weekly listening hours, and the number of playlists created.
+  * In other words, these variables do not seem to meaningfully differentiate or distinguish the clusters.
+  
+* The Chi-squared tests provided sufficient statistical evidence to conclude that the distributions of subscription type, most-liked feature, and primary device differed across at least some of the nine clusters.
+  * That is, these variables appear to contribute most substantially to the differences observed between clusters.
+
+<p align="center">
+  <img src="images/subscription_types_by_cluster.png" width="48%">
+  <img src="images/music_suggestion_rating_by_cluster.png" width="48%">
+  <br>
+  <em>Figure 6a: Example of Categorical Variable (Subscription Type) &nbsp;&nbsp; Figure 6b: Example of Numerical Variable (Music Suggestion Rating)</em>
+</p>
+
+* Engagement statuses (Retained, At-Risk, Churned) are relatively evenly distributed across all clusters, indicating that the behavioural features used for segmentation may not be strong predictors of subscriber retention.
+
+<p align="center">
+  <img src="images/engagement_status_by_cluster.png" width="600">
+  <br>
+  <em>Figure 7: Distribution of engagement statuses (Retained, At-Risk, Churned) across the nine clusters</em>
+</p>
+
 
 ## Next Steps
 Next steps go here.
