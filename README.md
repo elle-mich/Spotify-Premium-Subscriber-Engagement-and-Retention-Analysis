@@ -1,7 +1,4 @@
 # Spotify Premium Subscriber Engagement and Retention Analysis 🪩🕺💚
-## About
-About goes here.
-
 ## Introduction
 Spotify launched as a music streaming platform in 2006 and has since grown to over 788 million monthly active users worldwide as of Q3 2026. Operating under a freemium business model, Spotify generates revenue through two primary channels: paid Premium subscriptions and advertising on its free but limited, ad-supported tier. Its primary revenue source is Premium subscriptions, which accounted for approximately 89% of total revenue in 2025. Moreover, the proportion of Spotify users subscribed to Premium increased from approximately 10% in 2011 to 46% in 2018. This growth in Premium subscribers can be attributed, in part, to the platform's personalized listening experience, content recommendation algorithms, unique features, and community of users and artists.
 
