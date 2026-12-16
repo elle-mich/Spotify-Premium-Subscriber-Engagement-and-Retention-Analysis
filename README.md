@@ -15,11 +15,34 @@ The dataset used in this project was sourced from Kaggle and consists of simulat
 This project utilizes common Python data science libraries such as pandas, NumPy, Matplotlib, Seaborn, and Sci-kit learn. The code was written for Jupyter notebooks to easily blend code, outputs, and commentary. 
 
 ### Exploratory Data Analysis (EDA)
-The exploratory data analysis (EDA) for this project initially included univariate analysis of each variable to assess individual distributions as well as bivariate analysis between subscription status and every other variable to determine preliminary relationships. However, it was found that none of the explanatory variables produced interesting results in comparing the original “active” and “inactive” subscription status labels. 
+The exploratory data analysis (EDA) for this project initially included univariate analysis of each variable to assess individual distributions as well as bivariate analysis between subscription status and every other variable to determine preliminary relationships. However, it was found that none of the explanatory variables produced interesting results in comparing the original “active” and “inactive” subscription status labels.
+
+<p align="center">
+  <img src="images/subscription_types_by_subscription_status.png" width="48%">
+  <img src="images/music_suggestion_rating_by_subscription_status.png" width="48%">
+  <br>
+  <em>Figure 1a: Example of Categorical Variable (Subscription Type) &nbsp;&nbsp; Figure 1b: Example of Numerical Variable (Music Suggestion Rating)</em>
+</p>
 
 Notably, the original dataset included an inactive_3_months flag to distinguish users who had or had not been active on the platform within the preceding three months. This variable provided an additional dimension for assessing user engagement and understanding subscribers' positions within the retention lifecycle. Although some users were classified as "active" in the original dataset, they did not actually have any recorded activity within the past three months as indicated by the inactive_3_months flag. That is, there were a number of users still paying for a Spotify Premium subscription despite having no platform activity in over three months. Although these subscribers were active from a billing perspective, their prolonged inactivity suggested a heightened risk of subscription cancellation. Therefore, to better distinguish between subscription status and actual platform engagement, the original active and inactive classifications were further refined into three distinct user segments: "retained", "at-risk", and "churned". This segmentation enabled a more nuanced assessment of user engagement and retention patterns.
 
-Another series of bivariate analyses were performed to evaluate the potential relationships between these newly defined segments and each explanatory variable. Unfortunately, this analysis did not produce any interesting results. The distributions of each explanatory variable across the newly defined segments were too similar to suggest a direct relationship. This suggested that examining each explanatory variable in isolation might not adequately capture the underlying patterns in subscriber behaviour. Consequently, a more sophisticated approach using unsupervised clustering was adopted to examine the explanatory variables collectively while moving away from the predefined subscriber engagement labels. Specifically, clustering was used to identify segments based on shared behavioural characteristics, independently of subscribers' known status as retained, at-risk, or churned Premium subscribers.
+<p align="center">
+  <img src="images/distribution_of_subscription_status.png" width="48%">
+  <img src="images/distribution_of_engagement_status.png" width="48%">
+  <br>
+  <em>Figure 2a: Before (Active vs. Inactive) &nbsp;&nbsp; Figure 2b: After (Retained vs. At-Risk vs. Churned)</em>
+</p>
+
+Another series of bivariate analyses were performed to evaluate the potential relationships between these newly defined segments and each explanatory variable. Unfortunately, this analysis did not produce any interesting results.
+
+<p align="center">
+  <img src="images/subscription_types_by_engagement_status.png" width="48%">
+  <img src="images/music_suggestion_rating_by_engagement_status.png" width="48%">
+  <br>
+  <em>Figure 3a: Example of Categorical Variable (Subscription Type) &nbsp;&nbsp; Figure 3b: Example of Numerical Variable (Music Suggestion Rating)</em>
+</p>
+
+The distributions of each explanatory variable across the newly defined segments were too similar to suggest a direct relationship. This suggested that examining each explanatory variable in isolation might not adequately capture the underlying patterns in subscriber behaviour. Consequently, a more sophisticated approach using unsupervised clustering was adopted to examine the explanatory variables collectively while moving away from the predefined subscriber engagement labels. Specifically, clustering was used to identify segments based on shared behavioural characteristics, independently of subscribers' known status as retained, at-risk, or churned Premium subscribers.
 
 ### Clustering
 Given that there were both categorical and numerical variables of interest, clustering methods such as K-means were not suitable. Instead, agglomerative clustering with Gower distance was used to accommodate the properties of both categorical and numerical variables on the final clustering assignment. Agglomerative clustering is especially useful for customer segmentation exercises since there is no need to specify the number of clusters in advance while Gower distance produces an intuitive similarity measure for evaluating differences within both categorical and numerical variables.
