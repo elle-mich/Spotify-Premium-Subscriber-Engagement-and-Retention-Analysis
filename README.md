@@ -99,4 +99,4 @@ Given that there were both categorical and numerical variables of interest, clus
 
 
 ## Next Steps
-Next steps go here.
+Although the results of this analysis were somewhat unexpected, they highlight several opportunities for further exploration. In particular, I would be interested in applying these methods to real-world, non-simulated data to assess whether similar patterns emerge. Additionally, experimenting with different feature weightings could help place greater emphasis on numerical variables, while exploring alternative clustering algorithms may reveal different underlying subscriber segments. Moreover, incorporating additional non-behavioural variables available in the original dataset, such as age, gender, and country, could provide valuable context for developing a more comprehensive understanding of each subscriber profile. Lastly, I would be interested in opportunities to play around with feature engineering to create more robust measures of engagement.
